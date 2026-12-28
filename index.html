@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Röse</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+<meta name="theme-color" content="#CFE0E6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#17343F" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Röse">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{--bg:#E6ECEE;--card:#fff;--ink:#14303A;--mut:#4E6871;--line:#CBD7DB;--sky:#CFE0E6;--f1:#B3CBD3;--f2:#8FAFB9;--ground:#5F8490;--act:#D3DB3C;--deep:#12505B;--soft:#EEF3F4;--bad:#A3352F;
+--rehab:#2A8C8C;--hemma:#C98A1B;--gym:#8A5A9E;--simning:#3B78B8;--grupp:#C0567A;--annat:#7A8F98;
+--round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#10262E;--card:#193640;--ink:#E8F0F2;--mut:#A3BAC2;--line:#2E505C;--sky:#17343F;--f1:#1F4350;--f2:#295563;--ground:#0D1F26;--deep:#8FD0D6;--soft:#214450;--bad:#F09A92;
+--rehab:#4FB3B0;--hemma:#DDA544;--gym:#B28AC6;--simning:#6CA4DD;--grupp:#DD7E9E;--annat:#9DB0B8}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.r{font-family:var(--round)}
+h1{font-size:30px;font-weight:800;line-height:1.1}h2{font-size:20px;font-weight:700}h3{font-size:17px;font-weight:700}
+.m{color:var(--mut)}.s{font-size:14px}.n{font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+.top{padding:22px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+section{margin-top:26px}section>h2,.hd{margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row{display:flex;align-items:center;gap:12px}.g{flex:1;min-width:0;overflow-wrap:anywhere}
+.box{background:var(--card);border-radius:18px;padding:16px}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.list>*{padding:12px 16px;min-height:56px;width:100%;text-align:left}
+.list>*+*{border-top:1px solid var(--line)}
+.b{min-height:48px;padding:10px 18px;border-radius:14px;font-weight:650;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
+.b.p{background:var(--act);color:#14303A}.b.w{width:100%}.b.l{padding:10px 6px;background:none;color:var(--deep);min-height:44px}.b.d{color:var(--bad);background:none}
+.b:active{transform:scale(.97)}
+.st{width:26px;height:20px;border-radius:46% 54% 50% 50%/58% 56% 44% 42%;flex:none;display:inline-block}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:120px;min-height:56px;font-size:12px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}
+nav button[aria-current]{color:var(--ink);font-weight:700}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current] svg{stroke-width:2.6}
+.hero{position:relative;height:330px;margin:0 -16px;background:var(--sky);overflow:hidden}
+.hero svg.f{position:absolute;inset:auto 0 0;width:100%;height:210px}
+.hero svg.c{position:absolute;right:4px;bottom:16px;height:270px;width:232px}
+.hero .t{position:absolute;left:16px;top:22px;width:58%}
+.hero .q{position:absolute;left:16px;bottom:18px;color:#fff;font-size:14px;max-width:44%}
+.hero .t p{margin-top:8px;max-width:210px}
+.pain{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-top:6px}
+.pain button{height:44px;border-radius:9px;background:var(--soft);font-weight:600;font-size:15px}
+.pain button[aria-pressed=true]{background:var(--deep);color:var(--card)}
+.yn{display:flex;gap:6px}.yn button{min-width:52px;height:44px;border-radius:12px;background:var(--soft);font-weight:600}
+.yn .y[aria-pressed=true]{background:var(--act);color:#14303A}.yn .o[aria-pressed=true]{background:var(--mut);color:var(--card)}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--deep);border-radius:5px}
+.seg{display:flex;background:var(--line);border-radius:13px;padding:3px;margin-bottom:16px}.seg button{flex:1;min-height:42px;border-radius:10px;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;opacity:0}
+.chips span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--soft);font-weight:600}
+.chips input:checked+span{background:var(--ink);color:var(--card)}.chips input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+dialog{border:0;padding:0;color:inherit;background:var(--bg);width:100%;max-width:640px;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0a1a20a8}
+.sh{padding:20px 16px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.sh>*{min-width:0}
+.fl{display:grid;gap:6px;font-weight:600}.fl>input,.fl>select,.fl>textarea,.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-weight:400;font-size:16px;min-width:0;-webkit-appearance:none;appearance:none}
+textarea{min-height:76px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tre{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#ses{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(200px + env(safe-area-inset-bottom))}
+#ses>*{max-width:608px;margin-inline:auto}
+.pips{display:flex;gap:5px;margin:12px auto 22px}.pips button{flex:1;height:32px;display:grid;align-items:center}.pips i{display:block;height:8px;border-radius:4px;background:var(--line)}.pips .f i{background:var(--rehab)}.pips [aria-current] i{background:var(--ink)}
+.set{display:grid;grid-template-columns:28px 1fr 1fr 60px;gap:10px;align-items:center;margin-bottom:10px}
+.set input{text-align:center;font-size:20px;font-weight:700;min-height:54px}
+.set .ck{height:54px;border-radius:14px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center}
+.set .ck svg{width:26px;fill:none;stroke:var(--line);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.set .ck[aria-pressed=true]{background:var(--act);border-color:var(--act)}.set .ck[aria-pressed=true] svg{stroke:#14303A}
+.sb{position:fixed;inset:auto 0 0;max-width:none!important;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sb>*{max-width:608px;margin-inline:auto}
+.tm{display:flex;align-items:center;gap:12px;margin-bottom:12px}.tm b{font:800 40px/1 var(--round);font-variant-numeric:tabular-nums;min-width:88px}.tm{gap:10px}.tm .b{padding:10px 12px;white-space:nowrap}
+.ph{width:100%;max-height:230px;object-fit:contain;border-radius:16px;background:var(--card);margin-top:14px}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;text-align:center}.bd .st{width:62px;height:46px;background:var(--line)}.bd .y .st{background:var(--rehab)}.bd div:not(.y){color:var(--mut)}.bd p{font-size:14px;line-height:1.25}
+.ch{width:100%;display:block}.ch text{fill:var(--mut);font-size:11px}
+#toast{position:fixed;inset:auto 16px calc(76px + env(safe-area-inset-bottom));width:auto;margin:0;padding:0;border:0;background:none;overflow:visible;z-index:30;pointer-events:none;text-align:center}
+#toast span{display:inline-block;background:var(--ink);color:var(--card);padding:12px 18px;border-radius:14px;font-weight:600}
+@keyframes drop{from{transform:translateY(-190px)}70%{transform:translateY(0)}84%{transform:translateY(-7px)}to{transform:none}}
+.drop{animation:drop .75s cubic-bezier(.5,0,.8,.6) both}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}}
+ol,ul{margin:0;padding-left:22px}li+li{margin-top:8px}
+</style></head><body>
+<main id="app"></main><nav id="nav" aria-label="Meny"></nav><div id="ses" hidden></div>
+<dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>=0?n:null};
+const sv=n=>(Math.round(n*10)/10).toLocaleString('sv-SE');
+const dk=(d=new Date())=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
+const add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
+const dow=k=>(pd(k).getDay()+6)%7,wk=k=>add(k,-dow(k)),fmt=k=>pd(k).toLocaleDateString('sv-SE',{day:'numeric',month:'short'});
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const KIND={rehab:'Rehab',hemma:'Hemma',gym:'Gym',simning:'Simning',grupp:'Gruppträning',annat:'Annat'};
+const MEAS={reps:'Reps och vikt',tid:'Tid',distans:'Minuter och km'};
+const DAYS=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'];
+const PEAKS=[['Omberg',263],['Städjan',1131],['Åreskutan',1420],['Helags',1797],['Sarektjåkkå',2089],['Kebnekaise',2097],['Galdhøpiggen',2469],['Mont Blanc',4806],['Kilimanjaro',5895],['Mount Everest',8849]];
+const CH=['M5 13l5 5L20 7'];
+const ck=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CH[0]}"/></svg>`;
+const st=k=>`<i class="st" style="background:var(--${KIND[k]?k:'annat'})"></i>`;
+
+/* ---------- lagring ---------- */
+const blank=()=>({v:1,ex:[],wo:[],log:[],goals:[],habits:[],days:{},active:null,set:{train:3,rehab:3,steps:8000,areas:['Nacke','Höft'],tone:'snall',sound:true,paused:{},init:false,backup:0}});
+let S=blank(),db=null,mem=false,saveT;
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('rose',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function load(){try{db=await idb();const v=await new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get('s');r.onsuccess=()=>ok(r.result);r.onerror=no});if(v)S=clean(v)}catch(e){mem=true}
+ try{navigator.storage?.persist?.()}catch(e){}}
+function flush(){clearTimeout(saveT);if(!db)return;try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(JSON.parse(JSON.stringify(S)),'s');t.onerror=t.onabort=()=>toast('Kunde inte spara. Frigör utrymme på telefonen.')}catch(e){toast('Kunde inte spara. Starta om appen.')}}
+function save(){ST=null;clearTimeout(saveT);saveT=setTimeout(flush,120)}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else{wake();if(!S.active&&!$('#dlg').open){if(seen!==dk()){seen=dk();day=seen}render()}}});
+function clean(v){const b=blank(),o={...b,...v,set:{...b.set,...(v.set||{})}};for(const k of['ex','wo','log','goals','habits'])if(!Array.isArray(o[k]))o[k]=[];if(!o.days||typeof o.days!=='object')o.days={};return o}
+
+/* ---------- statistik: allt räknas fram ur loggen ---------- */
+let ST=null;
+const CHAL=[['Gör rehab tre dagar',w=>new Set(w.filter(l=>l.kind==='rehab').map(l=>l.day)).size,3],['Träna fyra olika dagar',w=>new Set(w.map(l=>l.day)).size,4],['Bocka av 40 set',w=>w.reduce((a,l)=>a+nset(l),0),40],['Testa tre olika passtyper',w=>new Set(w.map(l=>l.kind)).size,3],['Gör två pass senast onsdag',w=>w.filter(l=>dow(l.day)<3).length,2],['Träna 150 minuter',w=>w.reduce((a,l)=>a+(l.min||0),0),150]];
+const nset=l=>(l.items||[]).reduce((a,i)=>a+i.sets.length,0);
+const chal=w=>CHAL[Math.round(pd(w).getTime()/6048e5)%CHAL.length];
+function habit(h,upto=dk()){let run=0,best=0,miss=[],kept=0;Object.keys(S.days).filter(d=>d<=upto).sort().forEach(d=>{const v=S.days[d].hab?.[h.id];if(v===1){run++;kept++;best=Math.max(best,run)}else if(v===0){miss=miss.filter(m=>m>add(d,-7));miss.push(d);if(miss.length>7-h.per){run=0;miss=[]}}});return{run,best,kept}}
+function stats(){if(ST)return ST;
+ const r={m:0,by:{},best:{},weeks:{},prs:0,hist:{}},L=[...S.log].sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:a.t-b.t);
+ for(const l of L){let m=40+Math.min(nset(l),30)*4+(l.kind==='rehab'?20:0);if(!nset(l))m+=Math.min(l.min||0,90);const pr=[];
+  for(const i of l.items||[]){const mx=f=>Math.max(0,...i.sets.map(s=>s[f]||0)),v={w:mx('w'),reps:mx('reps'),secs:mx('secs'),km:mx('km')},b=r.best[i.ex];
+   const main=i.meas==='tid'?'secs':i.meas==='distans'?'km':v.w?'w':'reps';(r.hist[i.ex]=r.hist[i.ex]||[]).push({d:l.day,...v,main});
+   if(l.kind!=='rehab'&&!i.rehab&&b&&b[main]&&v[main]>b[main])pr.push([i.name,v[main],{w:'kg',reps:'reps',secs:'s',km:'km'}[main]]);
+   r.best[i.ex]=b?{w:Math.max(b.w,v.w),reps:Math.max(b.reps,v.reps),secs:Math.max(b.secs,v.secs),km:Math.max(b.km,v.km)}:v}
+  m+=pr.length*15;r.prs+=pr.length;r.by[l.id]={m,pr};r.m+=m;(r.weeks[wk(l.day)]=r.weeks[wk(l.day)]||[]).push(l)}
+ r.ok={};for(const w in r.weeks){const x=r.weeks[w],g=x[x.length-1].goal||S.set,a=x.filter(l=>l.kind!=='rehab').length,b=x.length-a;
+  if(a>=g.train&&b>=g.rehab){r.ok[w]=1;r.m+=80}const c=chal(w);if(c[1](x)>=c[2])r.m+=60}
+ for(const d in S.days){const x=S.days[d];if(Object.keys(x.pain||{}).length)r.m+=5;r.m+=Object.values(x.hab||{}).filter(v=>v===1).length*5+Math.min(30,Math.floor((x.steps||0)/1000)*2)}
+ const now=wk(dk());let w=now;r.streak=0;if(r.ok[w])r.streak++;for(w=add(w,-7);;w=add(w,-7)){if(r.ok[w])r.streak++;else if(!S.set.paused[w])break}
+ let left=r.m,i=0;while(i<PEAKS.length-1&&left>=PEAKS[i][1]){left-=PEAKS[i][1];i++}r.pi=i;r.pl=left;
+ r.gap=false;for(let j=1;j<L.length;j++)if((pd(L[j].day)-pd(L[j-1].day))/864e5>=10)r.gap=true;
+ r.maxok=Object.keys(r.ok).length;return ST=r}
+const badges=()=>{const s=stats(),n=S.log.length,re=S.log.filter(l=>l.kind==='rehab').length,ki=new Set(S.log.map(l=>l.kind)).size,pd_=Object.values(S.days).filter(d=>Object.keys(d.pain||{}).length).length,hb=Math.max(0,...S.habits.map(h=>habit(h).best));
+ return[['Första stenen',n,1],['Tio stenar',n,10],['Femtio stenar',n,50],['Hundra stenar',n,100],['Rehab 10 gånger',re,10],['Rehab 50 gånger',re,50],['Ett helt röse',s.maxok,1],['Fyra hela rösen',s.maxok,4],['Tolv hela rösen',s.maxok,12],['Första rekordet',s.prs,1],['Tio rekord',s.prs,10],['Fyra passtyper',ki,4],['Smärtlogg 14 dagar',pd_,14],['Vana 30 dagar',hb,30],['Tillbaka efter paus',+s.gap,1]]};
+function gp(g){const s=stats();let v=0;
+ if(g.type==='antal')v=S.log.filter(l=>l.day>=g.from&&(!g.due||l.day<=g.due)&&(!g.kind||l.kind===g.kind)).length;
+ else if(g.type==='ovning')v=s.best[g.ex]?.[g.f]||0;else if(g.type==='vana'){const h=S.habits.find(h=>h.id===g.hab);v=h?habit(h).best:0}else v=g.v||0;
+ return{v,p:Math.min(1,v/(g.target||1)),done:v>=g.target}}
+const gunit=g=>g.type==='antal'?(g.kind?KIND[g.kind].toLowerCase()+'pass':'pass'):g.type==='ovning'?{w:'kg',reps:'reps',secs:'sekunder',km:'km'}[g.f]:g.type==='vana'?'dagar':g.unit||'';
+
+/* ---------- röset ---------- */
+function rnd(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function blob(cx,cy,w,h,seed){const r=rnd(seed),P=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.3,c=Math.cos(a),s=Math.sin(a),q=.94+r()*.12,e=.72;P.push([cx+Math.sign(c)*Math.abs(c)**e*w/2*q,cy+Math.sign(s)*Math.abs(s)**e*h/2*q])}
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=p=>p.map(x=>x.toFixed(1)).join(' ');let d='M'+f(mid(P[9],P[0]));P.forEach((p,i)=>d+='Q'+f(p)+' '+f(mid(p,P[(i+1)%10])));return d+'Z'}
+function cairn(L,gt,gr,last){const a=L.filter(l=>l.kind!=='rehab').length,b=L.length-a,gh=[];for(let i=a;i<gt;i++)gh.push('train');for(let i=b;i<gr;i++)gh.push('rehab');
+ const all=[...L.map(l=>({k:l.kind,id:l.id})),...gh.map((k,i)=>({g:1,id:'g'+i}))],n=Math.max(all.length,1),H=Math.min(40,232/n);let y=262,o='';
+ all.forEach((s,i)=>{const w=172-i*(112/Math.max(n,6)),r=rnd(s.id+'x'),x=116+(r()-.5)*16,cy=y-H/2;const p=blob(x,cy,w,H*1.04,s.id);
+  o+=s.g?`<path d="${p}" fill="none" stroke="var(--ink)" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="4 5"/>`:`<g class="${last===s.id?'drop':''}"><path d="${p}" fill="var(--${KIND[s.k]?s.k:'annat'})"/>${r()>.45?`<path d="${blob(x+(r()-.5)*w*.45,cy-H*.12,w*.2,H*.34,s.id+'l')}" fill="var(--act)" opacity=".75"/>`:''}</g>`;y-=H*.97});
+ return o}
+const fells=`<svg class="f" viewBox="0 0 390 210" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--f1)" d="M0 92L54 48 88 70 150 14 212 78 262 46 330 92 390 60V210H0Z"/><path fill="var(--f2)" d="M0 140L70 104 128 132 205 96 280 138 340 112 390 134V210H0Z"/><path fill="var(--ground)" d="M0 182Q110 158 220 174T390 168V210H0Z"/></svg>`;
+
+/* ---------- vyer ---------- */
+let tab='idag',seg={pass:'pass',fram:'kurvor'},day=dk(),seen=dk();
+const IC={idag:'M4 20h16M6 20c0-4 12-4 12 0M8 14c0-4 8-4 8 0M10 8c0-3 4-3 4 0',pass:'M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12',mal:'M6 21V4M6 5h12l-3 4 3 4H6',fram:'M3 19l6-8 4 4 8-10',mer:'M4 7h16M4 12h16M4 17h16'},TN={idag:'Idag',pass:'Pass',mal:'Mål',fram:'Framsteg',mer:'Mer'};
+function render(){$('#nav').innerHTML=Object.keys(TN).map(k=>`<button data-a="tab" data-k="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${TN[k]}</button>`).join('');
+ $('#app').innerHTML=V[tab]();document.body.style.overflow=S.active&&!mini?'hidden':'';if(S.active&&!mini)ses();else $('#ses').hidden=true}
+const say=()=>{const s=stats(),w=wk(dk()),L=s.weeks[w]||[],a=L.filter(l=>l.kind!=='rehab').length,b=L.length-a,ta=Math.max(0,S.set.train-a),tb=Math.max(0,S.set.rehab-b),t=S.set.tone==='tuff',d=7-dow(dk());
+ if(S.set.paused[w])return'Veckan är pausad. Din svit ligger kvar.';
+ if(!ta&&!tb)return t?'Röset är klart. Nästa vecka börjar du om.':'Röset är klart. Allt mer är bonus.';
+ const x=[ta?ta+' träningspass':'',tb?tb+' rehab':''].filter(Boolean).join(' och ');
+ if(!L.length)return t?`${x} kvar. Lägg första stenen idag.`:`Första stenen är viktigast. Ett kort pass räcker.`;
+ return ta+tb>d?(t?`${x} kvar på ${d} dagar. Dags att lägga i en växel.`:`${x} kvar. Ta ett kort pass i taget.`):`${x} kvar till söndag.`};
+const est=w=>Math.max(1,Math.round(w.items.reduce((a,i)=>{const e=S.ex.find(e=>e.id===i.ex);if(!e)return a;return a+(e.meas==='distans'?(i.min||20)*60:(i.sets||1)*((e.meas==='tid'?(i.secs||30):(i.reps||10)*4)*(e.side?2:1)+(e.rest||0)))},0)/60));
+const woRow=w=>`<div class="row">${st(w.kind)}<button class="g" style="text-align:left;min-height:44px" data-a="woEdit" data-id="${esc(w.id)}"><h3>${esc(w.name)}</h3><span class="m s">Ungefär ${est(w)} min</span></button><button class="b l" data-a="start" data-id="${esc(w.id)}" data-s="1" aria-label="Starta kort version av ${esc(w.name)}">Kort</button><button class="b p" data-a="start" data-id="${esc(w.id)}" aria-label="Starta ${esc(w.name)}">Starta</button></div>`;
+const goalRow=g=>{const p=gp(g);return`<button data-a="goal" data-id="${esc(g.id)}" style="display:block"><span class="row"><b class="g">${esc(g.name)}</b><span class="n m s">${p.done?'Klart':sv(p.v)+' av '+sv(g.target)+' '+esc(gunit(g))}</span></span><div class="bar"><i style="width:${p.p*100}%"></i></div>${g.due&&!p.done?`<span class="m s">Senast ${fmt(g.due)}</span>`:''}</button>`};
+const V={
+idag(){const s=stats(),t=dk(),w=wk(t),L=s.weeks[w]||[],D=S.days[day]||{},pl=S.wo.filter(x=>x.days.includes(dow(t))&&!S.log.some(l=>l.day===t&&l.wid===x.id)),c=chal(w),cv=c[1](L),P=PEAKS[s.pi],need=Math.max(0,P[1]-s.pl);
+ return`<div class="hero">${fells}<svg class="c" viewBox="0 0 232 270" role="img" aria-label="Veckans röse: ${L.length} stenar">${cairn(L,S.set.train,S.set.rehab)}</svg><div class="t"><h1>${L.length} ${L.length===1?'sten':'stenar'} i veckans röse</h1><p class="s">${say()}</p></div><p class="q">${s.streak?`<b>${s.streak} ${s.streak===1?'vecka':'veckor'} i svit</b>`:'Ett klart röse startar din svit'}</p></div>
+ ${S.active?`<section><button class="b p w" data-a="resume">Fortsätt ${esc(S.active.name)}</button></section>`:''}
+ <section><div class="hd"><h2>Dagens pass</h2><button class="b l" data-a="quick">Logga gjort pass</button></div>${pl.length?`<div class="list">${pl.map(woRow).join('')}</div>`:`<p class="m">${S.log.some(l=>l.day===t)?'Dagens pass är gjort.':'Inget planerat idag.'} Välj ett under Pass, eller logga simning, gruppträning eller annat du gjort.</p>`}</section>
+ <section><div class="hd"><h2>${day===t?'Hur är det idag?':day===add(t,-1)?'Igår':fmt(day)}</h2><span><button class="b l" data-a="dayN" data-n="-1" aria-label="Föregående dag">Bakåt</button>${day<t?'<button class="b l" data-a="dayN" data-n="1" aria-label="Nästa dag">Framåt</button>':''}</span></div>
+ <div class="box">${S.set.areas.map((a,i)=>`<div style="margin-bottom:16px"><div class="row"><b class="g">Smärta: ${esc(a.toLowerCase())}</b><span class="m s">0 ingen, 10 värst</span></div><div class="pain">${[...Array(11)].map((_,n)=>`<button data-a="pain" data-i="${i}" data-n="${n}" aria-label="${esc(a)} ${n}" aria-pressed="${D.pain?.[a]===n}">${n}</button>`).join('')}</div></div>`).join('')}
+ ${D.note?`<p class="m" style="margin-bottom:8px">${esc(D.note)}</p>`:''}<button class="b l" data-a="note">${D.note?'Ändra anteckning':'Lägg till anteckning'}</button></div></section>
+ <section><div class="hd"><h2>Vanor</h2><button class="b l" data-a="habit">Lägg till</button></div>${S.habits.length?`<div class="list">${S.habits.map(h=>{const v=D.hab?.[h.id],x=habit(h);return`<div class="row"><button class="g" style="text-align:left;min-height:44px" data-a="habit" data-id="${esc(h.id)}"><b>${esc(h.name)}</b><br><span class="m s">${x.run} ${x.run===1?'dag':'dagar'} i rad${x.best>x.run?', bäst '+x.best:''}</span></button><div class="yn"><button class="y" data-a="hab" data-id="${esc(h.id)}" data-v="1" aria-pressed="${v===1}">Ja</button><button class="o" data-a="hab" data-id="${esc(h.id)}" data-v="0" aria-pressed="${v===0}">Nej</button></div></div>`}).join('')}</div>`:'<p class="m">Lägg till en vana, till exempel ”Utan godis”.</p>'}</section>
+ <section><div class="hd"><h2>Steg</h2><span class="n m">${(D.steps||0).toLocaleString('sv-SE')} av ${S.set.steps.toLocaleString('sv-SE')}</span></div><div class="box"><div class="bar" style="margin:0 0 14px"><i style="width:${Math.min(100,(D.steps||0)/S.set.steps*100)}%"></i></div><div class="two"><button class="b" data-a="paste">Klistra in</button><button class="b" data-a="steps">Skriv in</button></div></div></section>
+ <section><h2>Veckans utmaning</h2><div class="box"><div class="row"><b class="g">${c[0]}</b><span class="n m s">${cv>=c[2]?'Klart, +60 m':Math.min(cv,c[2])+' av '+c[2]}</span></div><div class="bar"><i style="width:${Math.min(1,cv/c[2])*100}%"></i></div></div></section>
+ <section><h2>På väg mot ${P[0]}</h2><div class="box"><p>${need?`${Math.round(need).toLocaleString('sv-SE')} höjdmeter kvar av ${P[1].toLocaleString('sv-SE')}.`:'Du har nått toppen på alla berg.'} <span class="m">Pass, rehab, vanor, steg och smärtlogg ger höjdmeter.</span></p><div class="bar"><i style="width:${Math.min(1,s.pl/P[1])*100}%"></i></div></div></section>
+ ${S.goals.some(g=>!gp(g).done)?`<section><h2>Mål</h2><div class="list">${S.goals.filter(g=>!gp(g).done).slice(0,3).map(goalRow).join('')}</div></section>`:''}
+ ${mem?'<section><p class="box"><b>Inget sparas här.</b> Öppna appen från hemskärmen via webbadressen, inte som fil.</p></section>':''}`},
+pass(){const p=seg.pass==='pass';return`<div class="top"><h1>Pass</h1><button class="b p" data-a="${p?'woEdit':'exEdit'}">${p?'Nytt pass':'Ny övning'}</button></div><div class="seg"><button data-a="seg" data-t="pass" data-k="pass" aria-pressed="${p}">Pass</button><button data-a="seg" data-t="pass" data-k="ex" aria-pressed="${!p}">Övningar</button></div>
+ ${p?(S.wo.length?`<div class="list">${S.wo.map(woRow).join('')}</div><p class="m s" style="margin-top:12px">Tryck på namnet för att ändra. Kort kör ett set av varje övning och ger också en sten.</p>`:'<p class="m">Skapa ett pass och fyll det med dina övningar.</p>')+`<section><button class="b w" data-a="quick" style="background:var(--card)">Logga gjort pass utan övningar</button></section>`
+ :S.ex.length?`<div class="list">${[...S.ex].sort((a,b)=>b.rehab-a.rehab||a.name.localeCompare(b.name,'sv')).map(e=>`<button class="row" data-a="exEdit" data-id="${esc(e.id)}"><i class="st" style="background:var(--${e.rehab?'rehab':'gym'})"></i><span class="g"><b>${esc(e.name)}</b><br><span class="m s">${e.rehab?'Rehab, ':''}${exSum(e)}</span></span></button>`).join('')}</div>`:'<p class="m">Lägg till din första övning.</p>'}`},
+mal(){return`<div class="top"><h1>Mål</h1><button class="b p" data-a="goal">Nytt mål</button></div>
+ <section style="margin-top:0"><h2>Varje vecka</h2><button class="box w" data-a="week" style="width:100%;text-align:left">${S.set.train} träningspass och ${S.set.rehab} rehab<br><span class="m s">Tryck för att ändra. När båda är nådda är röset klart.</span></button></section>
+ <section><h2>Egna mål</h2>${S.goals.length?`<div class="list">${[...S.goals].sort((a,b)=>gp(a).done-gp(b).done).map(goalRow).join('')}</div>`:'<p class="m">Sätt ett mål för antal pass, en övning, en vana eller något helt eget.</p>'}</section>
+ <section><div class="hd"><h2>Vanor</h2><button class="b l" data-a="habit">Lägg till</button></div>${S.habits.length?`<div class="list">${S.habits.map(h=>{const x=habit(h);return`<button class="row" data-a="habit" data-id="${esc(h.id)}"><span class="g"><b>${esc(h.name)}</b><br><span class="m s">Minst ${h.per} av 7 dagar</span></span><span class="m s">${x.kept} ${x.kept===1?'dag':'dagar'} totalt</span></button>`}).join('')}</div>`:'<p class="m">Kost, sömn eller annat du svarar ja eller nej på varje dag.</p>'}</section>`},
+fram(){const k=seg.fram,s=stats();let o='';
+ if(k==='kurvor'){const t=dk(),W=[...Array(10)].map((_,i)=>add(wk(t),(i-9)*7)),ds=[...Array(30)].map((_,i)=>add(t,i-29)),used=S.ex.filter(e=>s.hist[e.id]?.length>1);if(!used.some(e=>e.id===exSel))exSel=used[0]?.id;const h=s.hist[exSel];
+  o=`<h2>Pass per vecka</h2><div class="box">${bars(W.map(w=>[fmt(w),(s.weeks[w]||[]).length]),S.set.train+S.set.rehab)}<p class="m s">Streckad linje är veckomålet.</p></div>
+  ${S.set.areas.map(a=>{const y=ds.map(d=>S.days[d]?.pain?.[a]??null),v=y.filter(x=>x!=null),l=y.slice(-7).filter(x=>x!=null);return`<section><div class="hd"><h2>Smärta: ${esc(a.toLowerCase())}</h2>${l.length?`<span class="m s">Snitt 7 dagar: ${sv(l.reduce((p,c)=>p+c)/l.length)}</span>`:''}</div><div class="box">${v.length?line(ds,y,10):'<p class="m">Logga smärtan på Idag så syns kurvan här.</p>'}</div></section>`}).join('')}
+  <section><h2>Steg, 14 dagar</h2><div class="box">${bars(ds.slice(-14).map(d=>[fmt(d),S.days[d]?.steps||0]),S.set.steps)}</div></section>
+  <section><h2>Övning</h2>${h?`<label class="fl" style="margin-bottom:10px"><span class="s">Välj övning</span><select id="exsel">${used.map(e=>`<option value="${esc(e.id)}" ${e.id===exSel?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><div class="box">${(()=>{const f=h.some(x=>x.w)?'w':h[0].main,H=h.slice(-20),y=H.map(x=>x[f]||null);return`<p class="s m">${{w:'Tyngsta vikt, kg',reps:'Flest reps',secs:'Längsta tid, sekunder',km:'Längsta distans, km'}[f]}</p>`+line(H.map(x=>x.d),y,Math.max(...y)*1.15)})()}</div>`:'<p class="m">När du gjort samma övning två gånger syns utvecklingen här.</p>'}</section>`}
+ else if(k==='marken'){const P=PEAKS.slice(0,s.pi);o=`<div class="bd">${badges().map(b=>`<div class="${b[1]>=b[2]?'y':''}"><i class="st"></i><p>${b[0]}${b[1]>=b[2]?'':`<br><span class="n">${b[1]} av ${b[2]}</span>`}</p></div>`).join('')}</div><section><h2>Bestigna toppar</h2><p>${P.length?P.map(p=>p[0]).join(', '):'<span class="m">Inga än. Omberg, 263 meter, är först.</span>'}</p><p class="m" style="margin-top:6px">Totalt ${Math.round(s.m).toLocaleString('sv-SE')} höjdmeter</p></section>`}
+ else o=S.log.length?`<div class="list">${[...S.log].sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.t-a.t).slice(0,200).map(l=>`<button class="row" data-a="log" data-id="${esc(l.id)}">${st(l.kind)}<span class="g"><b>${esc(l.name)}</b><br><span class="m s">${fmt(l.day)}, ${l.min||0} min${nset(l)?', '+nset(l)+' set':''}${l.km?', '+sv(l.km)+' km':''}</span></span><span class="m s n">+${s.by[l.id]?.m||0} m</span></button>`).join('')}</div>`:'<p class="m">Dina pass hamnar här.</p>';
+ return`<div class="top"><h1>Framsteg</h1></div><div class="seg">${[['kurvor','Kurvor'],['marken','Märken'],['historik','Historik']].map(x=>`<button data-a="seg" data-t="fram" data-k="${x[0]}" aria-pressed="${x[0]===k}">${x[1]}</button>`).join('')}</div>${o}`},
+mer(){const w=wk(dk()),x=S.set;return`<div class="top"><h1>Mer</h1></div><div class="list">
+ <button class="row" data-a="settings"><span class="g"><b>Inställningar</b><br><span class="m s">Smärtområden, stegmål, ton och ljud</span></span></button>
+ <button class="row" data-a="pause"><span class="g"><b>${x.paused[w]?'Avsluta veckans paus':'Pausa veckan'}</b><br><span class="m s">Sjuk eller ledig? Sviten ligger kvar.</span></span></button>
+ <button class="row" data-a="helpR"><span class="g"><b>Påminnelser</b><br><span class="m s">Så får du notiser på iPhone</span></span></button>
+ <button class="row" data-a="helpS"><span class="g"><b>Steg från Garmin</b><br><span class="m s">Skapa en genväg som hämtar dagens steg</span></span></button></div>
+ <section><h2>Säkerhetskopia</h2><p class="m" style="margin-bottom:12px">Allt finns bara i den här telefonen. ${x.backup?'Senast kopierat '+fmt(dk(x.backup))+'.':'Du har ingen kopia än.'}</p><div class="two"><button class="b" style="background:var(--card)" data-a="exp">Spara kopia</button><button class="b" style="background:var(--card)" data-a="imp">Läs in kopia</button></div><input type="file" id="file" accept=".json,application/json" hidden></section>`}};
+let exSel=null;
+const exSum=e=>e.meas==='distans'?`${e.min||20} min`:`${e.sets} × ${e.meas==='tid'?(e.secs||30)+' s':(e.reps||10)}${e.w?', '+sv(e.w)+' kg':''}${e.side?' per sida':''}`;
+function bars(D,goal){const W=340,H=130,m=Math.max(goal*1.15,...D.map(d=>d[1]),1),w=W/D.length,y=v=>H-v/m*(H-14);return`<svg class="ch" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="${D.map(d=>d[0]+': '+d[1]).join(', ')}">${D.map((d,i)=>`<rect x="${i*w+w*.17}" y="${y(d[1])}" width="${w*.66}" height="${H-y(d[1])}" rx="4" fill="var(--rehab)"/>${d[1]&&D.length<12?`<text x="${i*w+w/2}" y="${y(d[1])-4}" text-anchor="middle">${d[1]}</text>`:''}`).join('')}<path d="M0 ${y(goal)}H${W}" stroke="var(--ink)" stroke-dasharray="4 5"/><text x="0" y="${H+15}">${D[0][0]}</text><text x="${W}" y="${H+15}" text-anchor="end">${D[D.length-1][0]}</text></svg>`}
+function line(X,Y,m){const W=340,H=130,n=X.length,x=i=>30+i/Math.max(1,n-1)*(W-38),y=v=>H-6-v/m*(H-16);let p='',o='',pr=false;Y.forEach((v,i)=>{if(v==null)return;p+=(pr?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pr=true;o+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--rehab)"/>`});
+ return`<svg class="ch" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="${X.map((d,i)=>Y[i]==null?'':fmt(d)+': '+Y[i]).filter(Boolean).join(', ')}">${[0,m/2,m].map(v=>`<path d="M30 ${y(v)}H${W}" stroke="var(--line)"/><text x="24" y="${y(v)+4}" text-anchor="end">${m>10?Math.round(v):sv(v)}</text>`).join('')}<path d="${p}" fill="none" stroke="var(--rehab)" stroke-width="2.5" stroke-linejoin="round"/>${o}<text x="30" y="${H+15}">${fmt(X[0])}</text><text x="${W}" y="${H+15}" text-anchor="end">${fmt(X[n-1])}</text></svg>`}
+
+/* ---------- blad och formulär ---------- */
+let onSub=null;
+function sheet(t,body,sub,btn='Spara'){const d=$('#dlg');onSub=sub;d.innerHTML=`<form class="sh" novalidate><div class="hd" style="margin:0"><h2>${t}</h2><button type="button" class="b l" data-a="close">Stäng</button></div>${body}${sub?`<button class="b p w">${btn}</button>`:''}</form>`;if(!d.open)d.showModal();d.scrollTop=0}
+const close=()=>{$('#dlg').open&&$('#dlg').close()};
+const F=(l,n,v,x='')=>`<label class="fl">${l}<input name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,N=(l,n,v)=>F(l,n,v==null?'':String(v).replace('.',','),'inputmode="decimal"');
+const chips=(n,o,v,t='radio')=>`<div class="chips">${o.map(([k,l])=>`<label><input type="${t}" name="${n}" value="${esc(k)}" ${(t==='radio'?v===k:v.includes(k))?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+const G=(l,b)=>`<div class="fl" role="group" aria-label="${l}">${l}${b}</div>`;
+const fd=()=>new FormData($('#dlg form'));
+let toT;function toast(m){$('#toast').innerHTML=`<span>${esc(m)}</span>`;const t=$('#toast');try{t.hidePopover();t.showPopover()}catch(e){}clearTimeout(toT);toT=setTimeout(()=>{t.innerHTML='';try{t.hidePopover()}catch(e){}},3600)}
+const sure=el=>{if(el.dataset.ok)return true;el.dataset.ok=1;el.textContent='Tryck igen för att bekräfta';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent=el.dataset.t}},3500);return false};
+const delB=(a,id,t)=>`<button type="button" class="b d w" data-a="${a}" data-id="${esc(id)}" data-t="${t}">${t}</button>`;
+$('#dlg').addEventListener('submit',e=>{e.preventDefault();onSub&&onSub(fd())});
+const D=()=>S.days[day]=S.days[day]||{};
+const upd=()=>{save();const y=scrollY;render();scrollTo(0,y)};
+let W=null,photo=null;
+function woSheet(){sheet(W.nw?'Nytt pass':'Ändra pass',F('Namn','name',W.name)+G('Typ',chips('kind',Object.entries(KIND),W.kind))+G('Planerade dagar',chips('days',DAYS.map((d,i)=>[String(i),d]),W.days.map(String),'checkbox'))+
+ `<div class="fl">Övningar${W.items.map((i,n)=>{const e=S.ex.find(e=>e.id===i.ex);if(!e)return'';return`<div class="box"><div class="row"><b class="g">${esc(e.name)}</b>${n?`<button type="button" class="b l" data-a="wUp" data-n="${n}" aria-label="Flytta upp ${esc(e.name)}">Upp</button>`:''}<button type="button" class="b l d" data-a="wDel" data-n="${n}" aria-label="Ta bort ${esc(e.name)}">Ta bort</button></div><div class="tre">${e.meas==='distans'?N('Minuter','min'+n,i.min):N('Set','sets'+n,i.sets)+(e.meas==='tid'?N('Sekunder','secs'+n,i.secs):N('Reps','reps'+n,i.reps)+N('Kg','w'+n,i.w))}</div></div>`}).join('')}</div>
+ <button type="button" class="b w" data-a="wAdd">Lägg till övningar</button>`+(W.nw?'':delB('woDel',W.id,'Ta bort pass')),()=>{wRead();if(!W.name.trim())return toast('Ge passet ett namn.');if(!W.items.length)return toast('Lägg till minst en övning.');const{nw,...o}=W;const i=S.wo.findIndex(x=>x.id===o.id);i<0?S.wo.push(o):S.wo[i]=o;close();upd();toast('Passet är sparat')})}
+function wRead(){const f=fd();if(!f.has('name'))return;W.name=f.get('name');W.kind=f.get('kind')||'hemma';W.days=f.getAll('days').map(Number);W.items.forEach((i,n)=>{for(const k of['sets','reps','secs','min','w'])if(f.has(k+n))i[k]=num(f.get(k+n));if(f.has('sets'+n))i.sets=Math.min(20,Math.max(1,Math.round(i.sets||1)))})}
+const pick=e=>({ex:e.id,sets:e.sets,reps:e.reps,secs:e.secs,min:e.min,w:e.w});
+function exForm(e,done){photo=e.photo||'';sheet(e.id?'Ändra övning':'Ny övning',F('Namn','name',e.name)+G('Sort',chips('rehab',[['1','Rehab'],['0','Träning']],e.rehab?'1':'0'))+G('Mäts i',chips('meas',Object.entries(MEAS),e.meas))+
+ `<div class="two" id="mf">${mfields(e)}</div>`+G('Utförande',chips('side',[['1','Gör varje sida för sig']],e.side?['1']:[],'checkbox'))+
+ `<label class="fl">Så gör du<textarea name="note">${esc(e.note)}</textarea></label>`+F('Länk till video','url',e.url,'inputmode="url" placeholder="https://"')+
+ `<div class="fl">Bild<div id="phb">${phb()}</div><input type="file" id="pf" accept="image/*" hidden></div>`+(e.id?delB('exDel',e.id,'Ta bort övning'):''),f=>{const n=f.get('name').trim();if(!n)return toast('Ge övningen ett namn.');const u=f.get('url').trim();if(u&&!/^https?:\/\//i.test(u))return toast('Länken ska börja med https://');
+ const o={...e,id:e.id||uid(),name:n,rehab:f.get('rehab')==='1',meas:f.get('meas')||'reps',side:f.has('side'),note:f.get('note').trim(),url:u,photo};for(const k of['sets','reps','secs','min','w','rest'])if(f.has(k))o[k]=num(f.get(k));o.sets=Math.min(20,Math.max(1,Math.round(o.sets||1)));
+ const i=S.ex.findIndex(x=>x.id===o.id);i<0?S.ex.push(o):S.ex[i]=o;save();if(done)done(o);else{close();upd()}toast('Övningen är sparad')})}
+const mfields=e=>e.meas==='distans'?N('Minuter','min',e.min??20):N('Set','sets',e.sets??3)+(e.meas==='tid'?N('Sekunder','secs',e.secs??30):N('Reps','reps',e.reps??10)+N('Vikt, kg','w',e.w))+N('Vila, sekunder','rest',e.rest??45);
+const phb=()=>photo?`<img class="ph" style="margin:0 0 8px" alt="Bild på övningen" src="${esc(photo)}"><button type="button" class="b l d" data-a="phDel">Ta bort bild</button>`:`<button type="button" class="b w" data-a="phAdd">Välj bild</button>`;
+const isImg=p=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(p||'');
+function goalForm(g){const t=g.type;sheet(g.id?'Ändra mål':'Nytt mål',G('Sort',chips('type',[['antal','Antal pass'],['ovning','Övning'],['vana','Vana'],['eget','Eget']],t))+F('Namn','name',g.name,'placeholder="Till exempel: 20 pass före mars"')+
+ (t==='antal'?G('Vilka pass',chips('kind',[['','Alla'],...Object.entries(KIND)],g.kind||'')):t==='ovning'?`<label class="fl">Övning<select name="ex">${S.ex.map(e=>`<option value="${esc(e.id)}" ${e.id===g.ex?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label>`+G('Mäts i',chips('f',[['w','Kg'],['reps','Reps'],['secs','Sekunder'],['km','Km']],g.f||'w')):t==='vana'?`<label class="fl">Vana, dagar i rad<select name="hab">${S.habits.map(h=>`<option value="${esc(h.id)}" ${h.id===g.hab?'selected':''}>${esc(h.name)}</option>`).join('')}</select></label>`:`<div class="two">${F('Enhet','unit',g.unit,'placeholder="km, gånger"')}${N('Så långt har jag kommit','v',g.v??0)}</div>`)+
+ `<div class="two">${N('Målet är','target',g.target)}${F('Senast (valfritt)','due',g.due,'type="date"')}</div>`+(g.id?delB('goalDel',g.id,'Ta bort mål'):''),f=>{const o=gRead(g,f);if(!o.name.trim())return toast('Ge målet ett namn.');if(!o.target)return toast('Skriv hur mycket målet är.');if(t==='ovning'&&!o.ex)return toast('Lägg till en övning först.');if(t==='vana'&&!o.hab)return toast('Lägg till en vana först.');o.id=o.id||uid();o.from=o.from||dk();const i=S.goals.findIndex(x=>x.id===o.id);i<0?S.goals.push(o):S.goals[i]=o;close();upd();toast('Målet är sparat')})}
+const gRead=(g,f)=>{const o={...g};for(const k of['type','name','kind','ex','f','hab','unit','due'])if(f.has(k))o[k]=f.get(k);for(const k of['v','target'])if(f.has(k))o[k]=num(f.get(k));return o};
+function setSteps(n,k=day){n=Math.round(n);if(!(n>=0&&n<=200000))return toast('Det ser inte ut som ett stegantal.');const d=S.days[k]=S.days[k]||{};d.steps=n;upd();toast(n.toLocaleString('sv-SE')+' steg sparade')}
+
+/* ---------- aktivt pass ---------- */
+let mini=false,T=null,ac=null,wl=null;
+async function wake(){if(S.active&&!mini&&navigator.wakeLock&&!document.hidden)try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function beep(f=880,d=.18){if(!S.set.sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const unlock=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
+const mk=(e,i,short)=>{const h=[...S.log].sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.t-a.t).flatMap(l=>(l.items||[]).filter(x=>x.ex===e.id))[0]?.sets;return{ex:e.id,name:e.name,rehab:e.rehab,meas:e.meas,sets:[...Array(short||e.meas==='distans'?1:i.sets||1)].map(()=>({reps:i.reps,secs:i.secs,min:i.min,km:null,w:i.w??h?.[0]?.w??null})),prev:h||null}};
+const FLD={reps:[['reps','Reps'],['w','Kg']],tid:[['secs','Sekunder'],['w','Kg']],distans:[['min','Minuter'],['km','Km']]};
+function ses(){const A=S.active,el=$('#ses');el.hidden=false;const it=A.items[A.i],e=S.ex.find(e=>e.id===it.ex)||{},f=FLD[it.meas]||FLD.reps,last=A.i===A.items.length-1;
+ el.innerHTML=`<div class="row"><button class="b l" data-a="mini">Minimera</button><b class="g" style="text-align:center">${esc(A.name)}</b><button class="b l" data-a="finish">Avsluta</button></div>
+ <div class="pips">${A.items.map((x,i)=>`<button data-a="go" data-n="${i}" class="${x.sets.length&&x.sets.every(s=>s.done)?'f':''}" ${i===A.i?'aria-current="step"':''} aria-label="${esc(x.name)}"><i></i></button>`).join('')}</div>
+ <h1>${esc(it.name)}</h1>${e.side?'<p class="m">Per sida</p>':''}${e.note?`<p style="margin-top:8px;white-space:pre-line">${esc(e.note)}</p>`:''}${isImg(e.photo)?`<img class="ph" alt="" src="${e.photo}">`:''}${/^https?:\/\//i.test(e.url||'')?`<p><a class="b l" href="${esc(e.url)}" target="_blank" rel="noopener">Visa video</a></p>`:''}
+ ${it.prev?`<p class="m s" style="margin-top:8px">Förra gången: ${it.prev.map(s=>it.meas==='distans'?`${s.min||0} min${s.km?', '+sv(s.km)+' km':''}`:it.meas==='tid'?s.secs+' s':(s.reps||0)+(s.w?' × '+sv(s.w)+' kg':'')).join(', ')}</p>`:''}
+ <div style="margin-top:22px"><div class="set m s" style="margin-bottom:4px;text-align:center"><span></span><span>${f[0][1]}</span><span>${f[1][1]}</span><span>Klart</span></div>
+ ${it.sets.map((s,n)=>`<div class="set"><b class="n m">${n+1}</b>${f.map(([k,l])=>`<input class="in" inputmode="decimal" data-n="${n}" data-k="${k}" aria-label="${l}, set ${n+1}" value="${s[k]==null?'':String(s[k]).replace('.',',')}" placeholder="–">`).join('')}<button class="ck" data-a="chk" data-n="${n}" aria-pressed="${!!s.done}" aria-label="Set ${n+1} klart">${ck}</button></div>`).join('')}
+ <div class="row"><button class="b l" data-a="sAdd">Lägg till set</button>${it.sets.length>1?'<button class="b l" data-a="sDel">Ta bort sista</button>':''}</div></div>
+ <div class="sb"><div id="tm"></div><div class="two">${it.meas==='tid'&&it.sets.some(s=>!s.done)?`<button class="b" data-a="tStart">Starta klockan</button>`:`<button class="b" data-a="go" data-n="${Math.max(0,A.i-1)}" ${A.i?'':'disabled style="opacity:.4"'}>Föregående</button>`}${last?'<button class="b p" data-a="finish">Avsluta pass</button>':`<button class="b p" data-a="go" data-n="${A.i+1}">Nästa övning</button>`}</div></div>`;tick()}
+function run(ph,done){T={ph,i:0,end:Date.now()+ph[0][1]*1e3,done,lp:0}}
+function tick(){const b=$('#tm');if(!T){if(b)b.innerHTML='';return}
+ while(T&&Date.now()>=T.end){T.i++;if(T.i>=T.ph.length){const d=T.done;T=null;beep(1175,.45);d&&d()}else{T.end+=T.ph[T.i][1]*1e3;beep(T.ph[T.i][2]?990:660,.3)}}
+ if(!T){if($('#tm')&&!T)$('#tm').innerHTML='';return}
+ const l=Math.ceil((T.end-Date.now())/1e3);if(l<=3&&l!==T.lp){T.lp=l;beep(520,.1)}else if(l>3)T.lp=0;
+ if(b){const k=T.i+'|'+T.ph[T.i][0];if(b.dataset.k!==k||!b.firstChild){b.dataset.k=k;b.innerHTML=`<div class="tm"><b></b><span class="g">${T.ph[T.i][0]}</span>${T.ph[T.i][3]?'<button class="b" data-a="t15">+15 s</button>':''}<button class="b" data-a="tStop">${T.ph[T.i][3]?'Hoppa över':'Stopp'}</button></div>`}b.querySelector('b').textContent=mmss(l)}}
+setInterval(()=>S.active&&!mini&&tick(),200);
+function mark(n){const it=S.active.items[S.active.i],s=it.sets[n],e=S.ex.find(e=>e.id===it.ex)||{};s.done=!s.done;save();if(s.done){const more=it.sets.some(s=>!s.done)||S.active.i<S.active.items.length-1;T=null;if(e.rest&&more&&it.meas!=='distans')run([['Vila',e.rest,0,1]])}ses()}
+function finish(){const A=S.active,n=A.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0);
+ sheet('Avsluta pass',n?`<p>${n} set avbockade.</p>`+N('Minuter','min',Math.min(300,Math.max(1,Math.round((Date.now()-A.t)/6e4))))+G('Hur kändes det?',chips('eff',[['latt','Lätt'],['lagom','Lagom'],['tungt','Tungt']],'lagom'))+`<label class="fl">Anteckning<textarea name="note"></textarea></label>`+delB('discard','','Släng passet'):`<p>Inga set är avbockade, så det finns inget att spara.</p>`+delB('discard','','Släng passet'),n?f=>{const items=A.items.map(({prev,...i})=>({...i,sets:i.sets.filter(s=>s.done).map(({done,...s})=>s)})).filter(i=>i.sets.length);S.active=null;T=null;wl?.release?.().catch(()=>{});commit({wid:A.wid,name:A.name,kind:A.kind,day:dk(A.t),items,min:num(f.get('min'))||1,eff:f.get('eff'),note:f.get('note').trim()})}:null,'Spara pass')}
+function commit(l){const s0=stats(),b0=badges().map(b=>b[1]>=b[2]),g0=S.goals.map(g=>gp(g).done),p0=s0.pi,ok0=s0.ok[wk(l.day)];l.id=uid();l.t=Date.now();l.goal={train:S.set.train,rehab:S.set.rehab};S.log.push(l);save();flush();const s=stats(),r=s.by[l.id],w=wk(l.day),ex=[];
+ if(s.ok[w]&&!ok0)ex.push('Röset är klart. '+(w===wk(dk())?`Sviten är nu ${s.streak} ${s.streak===1?'vecka':'veckor'}.`:''));r.pr.forEach(p=>ex.push(`Nytt rekord i ${p[0]}: ${sv(p[1])} ${p[2]}`));if(s.pi>p0)ex.push(`Du nådde toppen av ${PEAKS[s.pi-1][0]}`);badges().forEach((b,i)=>{if(b[1]>=b[2]&&!b0[i])ex.push('Nytt märke: '+b[0])});S.goals.forEach((g,i)=>{if(gp(g).done&&!g0[i])ex.push('Mål nått: '+g.name)});
+ render();sheet('En sten till',`<div style="background:var(--sky);border-radius:18px;text-align:center"><svg viewBox="0 0 232 270" style="height:270px;overflow:visible" aria-hidden="true">${cairn(s.weeks[w],S.set.train,S.set.rehab,l.id)}</svg></div><p class="r" style="font-size:24px;font-weight:800">${esc(l.name)} gav ${r.m} höjdmeter</p>${ex.length?`<ul>${ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button type="button" class="b p w" data-a="close">Klart</button>`)}
+
+/* ---------- händelser ---------- */
+const A={
+tab(e){tab=e.dataset.k;day=dk();render();scrollTo(0,0)},seg(e){seg[e.dataset.t]=e.dataset.k;render()},close,
+dayN(e){day=add(day,+e.dataset.n);upd()},
+pain(e){const a=S.set.areas[e.dataset.i],n=+e.dataset.n,d=D();d.pain=d.pain||{};if(d.pain[a]===n)delete d.pain[a];else{d.pain[a]=n;const p=[...Array(7)].map((_,i)=>S.days[add(day,-i-1)]?.pain?.[a]).filter(x=>x!=null);if(p.length>=3&&n>=5&&n-p.reduce((x,y)=>x+y)/p.length>=3)toast('Klart högre än din senaste vecka. Ta det lugnt, och hör av dig till vården om det håller i sig.')}upd()},
+note(){sheet('Anteckning',`<label class="fl">${fmt(day)}<textarea name="n" placeholder="Till exempel: stel efter lång bilresa">${esc(D().note)}</textarea></label>`,f=>{D().note=f.get('n').trim();close();upd()})},
+hab(e){const d=D(),v=+e.dataset.v;d.hab=d.hab||{};if(d.hab[e.dataset.id]===v)delete d.hab[e.dataset.id];else d.hab[e.dataset.id]=v;upd()},
+habit(e){const h=S.habits.find(h=>h.id===e.dataset.id)||{name:'',per:6};sheet(h.id?'Ändra vana':'Ny vana',F('Namn','name',h.name,'placeholder="Utan godis"')+G('Dagar per vecka som räcker',chips('per',[3,4,5,6,7].map(n=>[String(n),n]),String(h.per)))+'<p class="m s">Med 6 dagar får du missa en dag på en vecka utan att räknaren börjar om. Med 7 börjar den om vid varje miss.</p>'+(h.id?delB('habDel',h.id,'Ta bort vana'):''),f=>{const n=f.get('name').trim();if(!n)return toast('Ge vanan ett namn.');h.name=n;h.per=+f.get('per');if(!h.id){h.id=uid();S.habits.push(h)}close();upd()})},
+habDel(e){if(sure(e)){S.habits=S.habits.filter(h=>h.id!==e.dataset.id);S.goals=S.goals.filter(g=>g.type!=='vana'||g.hab!==e.dataset.id);close();upd()}},
+steps(){sheet('Steg '+fmt(day),N('Antal steg','n',D().steps),f=>{const n=num(f.get('n').replace(/[\s.]/g,''));if(n==null)return toast('Skriv ett antal.');close();setSteps(n)})},
+async paste(){try{const t=await navigator.clipboard.readText(),m=t.trim().replace(/[\s\u00a0]/g,'').match(/^(\d+)([.,]\d+)?$/);if(!m)return toast('Urklipp innehåller inget stegantal. Kör genvägen först.');setSteps(+m[1])}catch(x){A.steps();toast('Kunde inte läsa urklipp. Skriv in stegen.')}},
+quick(){sheet('Logga gjort pass',G('Typ',chips('kind',Object.entries(KIND),'simning'))+F('Namn (valfritt)','name','','placeholder="Till exempel: Yoga"')+`<div class="two">${N('Minuter','min',45)}${N('Km (valfritt)','km',null)}</div>`+F('Dag','day',dk(),`type="date" max="${dk()}"`)+G('Hur kändes det?',chips('eff',[['latt','Lätt'],['lagom','Lagom'],['tungt','Tungt']],'lagom'))+'<label class="fl">Anteckning<textarea name="note"></textarea></label>',f=>{const m=num(f.get('min')),k=f.get('kind'),d=f.get('day');if(!m)return toast('Skriv hur många minuter.');if(!d||d>dk())return toast('Välj en dag, senast idag.');commit({kind:k,name:f.get('name').trim()||KIND[k],day:d,items:[],min:Math.min(m,600),km:num(f.get('km')),eff:f.get('eff'),note:f.get('note').trim()})},'Spara pass')},
+log(e){const l=S.log.find(l=>l.id===e.dataset.id);sheet(esc(l.name),`<p class="m">${fmt(l.day)}, ${KIND[l.kind]||''}, ${l.min} min${l.km?', '+sv(l.km)+' km':''}${l.eff?', '+{latt:'lätt',lagom:'lagom',tungt:'tungt'}[l.eff]:''}</p>${(l.items||[]).map(i=>`<div><b>${esc(i.name)}</b><p class="n">${i.sets.map(s=>i.meas==='distans'?`${s.min||0} min${s.km?', '+sv(s.km)+' km':''}`:i.meas==='tid'?(s.secs||0)+' s':(s.reps||0)+(s.w?' × '+sv(s.w)+' kg':'')).join(', ')}</p></div>`).join('')}${l.note?`<p>${esc(l.note)}</p>`:''}${delB('logDel',l.id,'Ta bort ur historiken')}`)},
+logDel(e){if(sure(e)){S.log=S.log.filter(l=>l.id!==e.dataset.id);close();upd()}},
+woEdit(e){const w=S.wo.find(w=>w.id===e.dataset.id);W=w?JSON.parse(JSON.stringify(w)):{id:uid(),nw:1,name:'',kind:'hemma',days:[],items:[]};W.items=W.items.filter(i=>S.ex.some(e=>e.id===i.ex));woSheet()},
+woDel(e){if(sure(e)){S.wo=S.wo.filter(w=>w.id!==e.dataset.id);close();upd()}},
+wUp(e){wRead();const n=+e.dataset.n;[W.items[n-1],W.items[n]]=[W.items[n],W.items[n-1]];keep(woSheet)},wDel(e){wRead();W.items.splice(+e.dataset.n,1);keep(woSheet)},
+wAdd(){wRead();sheet('Välj övningar',(S.ex.length?G('Dina övningar',chips('p',[...S.ex].sort((a,b)=>b.rehab-a.rehab||a.name.localeCompare(b.name,'sv')).map(e=>[e.id,esc(e.name)]),[],'checkbox')):'')+'<button type="button" class="b w" data-a="wNew">Skapa ny övning</button>',f=>{f.getAll('p').forEach(id=>W.items.push(pick(S.ex.find(e=>e.id===id))));woSheet()},'Lägg till i passet')},
+wNew(){exForm({name:'',rehab:W.kind==='rehab',meas:'reps'},o=>{W.items.push(pick(o));woSheet()})},
+exEdit(e){exForm(S.ex.find(x=>x.id===e.dataset.id)||{name:'',rehab:true,meas:'reps'})},
+exDel(e){if(sure(e)){const id=e.dataset.id;S.ex=S.ex.filter(x=>x.id!==id);S.wo.forEach(w=>w.items=w.items.filter(i=>i.ex!==id));S.wo=S.wo.filter(w=>w.items.length);S.goals=S.goals.filter(g=>g.type!=='ovning'||g.ex!==id);close();upd()}},
+phAdd(){$('#pf').click()},phDel(){photo='';$('#phb').innerHTML=phb()},
+goal(e){goalForm(S.goals.find(g=>g.id===e.dataset.id)||{type:'antal',name:''})},goalDel(e){if(sure(e)){S.goals=S.goals.filter(g=>g.id!==e.dataset.id);close();upd()}},
+week(){sheet('Veckomål',G('Träningspass per vecka',chips('t',[1,2,3,4,5,6,7].map(n=>[String(n),n]),String(S.set.train)))+G('Rehab per vecka',chips('r',[0,1,2,3,4,5,6,7].map(n=>[String(n),n]),String(S.set.rehab))),f=>{S.set.train=+f.get('t');S.set.rehab=+f.get('r');const w=wk(dk());S.log.forEach(l=>{if(wk(l.day)===w)l.goal={train:S.set.train,rehab:S.set.rehab}});close();upd()})},
+settings(){const x=S.set;sheet('Inställningar',F('Smärtområden, skilj med komma','areas',x.areas.join(', '))+N('Stegmål per dag','steps',x.steps)+G('Ton',chips('tone',[['snall','Snäll'],['tuff','Tuff']],x.tone))+G('Ljud',chips('sound',[['1','Pip vid vila och tidtagning']],x.sound?['1']:[],'checkbox'))+'<p class="m s">Ljudet hörs inte när telefonen är i tyst läge.</p>',f=>{const a=[...new Set(f.get('areas').split(',').map(s=>s.trim()).filter(Boolean))].slice(0,6);if(!a.length)return toast('Skriv minst ett område.');x.areas=a;x.steps=num(f.get('steps').replace(/\s/g,''))||8000;x.tone=f.get('tone');x.sound=f.has('sound');close();upd()})},
+pause(){const w=wk(dk());if(S.set.paused[w])delete S.set.paused[w];else S.set.paused[w]=1;upd();toast(S.set.paused[w]?'Veckan är pausad':'Pausen är avslutad')},
+helpR(){sheet('Påminnelser','<p>En webbapp på iPhone kan inte skicka schemalagda notiser utan server. Låt telefonens egen app Påminnelser göra det.</p><ol><li>Öppna Påminnelser och skapa till exempel ”Rehab i Röse”.</li><li>Tryck på infoknappen och välj datum och tid.</li><li>Välj Upprepa och de dagar du vill träna.</li><li>Gör en till för den dagliga smärtloggen, till exempel klockan 20.</li></ol>')},
+helpS(){sheet('Steg från Garmin','<ol><li>I Garmin Connect: koppla till Apple Hälsa och tillåt steg.</li><li>I appen Genvägar: skapa en ny genväg.</li><li>Lägg till <b>Hitta hälsoprover</b>. Välj Steg, startdatum idag och källa Connect. Utan källan kan telefonens och klockans steg räknas dubbelt.</li><li>Lägg till <b>Beräkna statistik</b> och välj Summa av provernas värde.</li><li>Lägg till <b>Kopiera till urklipp</b>. Döp genvägen till ”Mina steg”.</li></ol><p>Kör genvägen, öppna Röse och tryck på Klistra in under Steg. Garmin Connect behöver ha synkat klockan först.</p><p class="m s">Namnen kan skilja lite mellan iOS-versioner.</p>')},
+async exp(){const b=JSON.stringify({app:'rose',...S,active:null}),n='rose-kopia-'+dk()+'.json',f=new File([b],n,{type:'application/json'});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click()}S.set.backup=Date.now();upd()}catch(e){if(e.name!=='AbortError')toast('Kunde inte spara kopian.')}},
+imp(){$('#file').click()},
+start(e){if(S.active){mini=false;render();return toast('Avsluta det pågående passet först.')}const w=S.wo.find(w=>w.id===e.dataset.id);unlock();const sh=!!e.dataset.s,items=w.items.map(i=>[S.ex.find(e=>e.id===i.ex),i]).filter(x=>x[0]).map(([e,i])=>mk(e,i,sh));if(!items.length)return toast('Passet saknar övningar.');S.active={wid:w.id,name:w.name,kind:w.kind,t:Date.now(),items,i:0};mini=false;save();render();$('#ses').scrollTop=0;wake()},
+resume(){mini=false;unlock();render();wake()},mini(){mini=true;T=null;wl?.release?.().catch(()=>{});render()},
+go(e){S.active.i=+e.dataset.n;if(T&&!T.ph[T.i][3])T=null;save();ses();$('#ses').scrollTop=0},chk(e){unlock();mark(+e.dataset.n)},
+sAdd(){const s=S.active.items[S.active.i].sets,{done,...l}=s[s.length-1];s.push({...l});save();ses()},sDel(){S.active.items[S.active.i].sets.pop();save();ses()},
+tStart(){unlock();const it=S.active.items[S.active.i],n=it.sets.findIndex(s=>!s.done),sec=it.sets[n].secs||30,e=S.ex.find(e=>e.id===it.ex)||{},go=()=>{if(!it.sets[n].done)mark(n)};run(e.side?[['Gör dig redo',4,0],['Första sidan',sec,1],['Byt sida',5,0],['Andra sidan',sec,1]]:[['Gör dig redo',4,0],['Håll',sec,1]],go);tick()},
+t15(){if(T)T.end+=15e3;tick()},tStop(){T=null;tick()},finish,
+discard(e){if(sure(e)){S.active=null;T=null;close();upd()}},
+seed(e){S.set.init=true;if(e.dataset.k==='1')seed();close();upd()}};
+const keep=f=>{const y=$('#dlg').scrollTop;f();$('#dlg').scrollTop=y};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]&&!b.disabled)A[b.dataset.a](b);else if(e.target===$('#dlg')&&S.set.init)close()});
+$('#dlg').addEventListener('cancel',e=>{if(!S.set.init)e.preventDefault()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k&&t.closest('.set')){const s=S.active.items[S.active.i].sets,n=+t.dataset.n,v=num(t.value);s[n][t.dataset.k]=v;for(let j=n+1;j<s.length;j++)if(!s[j].done){s[j][t.dataset.k]=v;const x=$(`.set [data-n="${j}"][data-k="${t.dataset.k}"]`);if(x)x.value=t.value}save()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='exsel'){exSel=t.value;upd()}
+ if(t.name==='meas'&&$('#mf'))$('#mf').innerHTML=mfields({meas:t.value});
+ if(t.name==='type'&&t.closest('#dlg')){const f=fd();const id=S.goals.find(g=>g.id===$('#dlg [data-a=goalDel]')?.dataset.id);goalForm(gRead(id||{},f))}
+ if(t.id==='pf'&&t.files[0]){const i=new Image(),u=URL.createObjectURL(t.files[0]);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(u);if($('#phb'))$('#phb').innerHTML=phb()};i.onerror=()=>toast('Bilden gick inte att läsa.');i.src=u}
+ if(t.id==='file'&&t.files[0])t.files[0].text().then(x=>{const v=JSON.parse(x);if(v.app!=='rose')throw 0;sheet('Läs in kopia',`<p>Kopian har ${(v.log||[]).length} pass och ${(v.ex||[]).length} övningar. Den ersätter allt som finns i appen nu.</p>`,()=>{delete v.app;S=clean(v);S.set.init=true;save();flush();close();render();toast('Kopian är inläst')},'Ersätt med kopian')}).catch(()=>toast('Filen är inte en kopia från Röse.')).finally(()=>t.value='')});
+function seed(){const n='Exempel. Ändra efter vad din fysioterapeut sagt.',E=(id,name,rehab,meas,o)=>({id,name,rehab,meas,sets:3,reps:10,secs:30,min:20,w:null,rest:45,side:false,note:rehab?n:'',url:'',photo:'',...o});
+ S.ex.push(E('x1','Hakindragning',true,'reps',{sets:2,rest:20}),E('x2','Skulderbladsnyp',true,'reps',{sets:2,rest:20}),E('x3','Höftlyft',true,'reps',{sets:2,rest:30}),E('x4','Musslan',true,'reps',{sets:2,side:true,rest:20}),E('x5','Höftböjarstretch',true,'tid',{sets:2,side:true,rest:10}),E('x6','Armhävningar',false,'reps',{reps:8,rest:60}),E('x7','Knäböj utan vikt',false,'reps',{reps:12,rest:60}),E('x8','Plankan',false,'tid',{}),E('x9','Benpress',false,'reps',{rest:90}),E('x10','Sittande rodd',false,'reps',{rest:90}),E('x11','Bröstpress',false,'reps',{rest:90}),E('x12','Cykel',false,'distans',{sets:1,min:10,rest:0}));
+ const w=(id,name,kind,days,x)=>S.wo.push({id,name,kind,days,items:x.map(i=>pick(S.ex.find(e=>e.id===i)))});w('w1','Nacke och höft','rehab',[0,2,4],['x1','x2','x3','x4','x5']);w('w2','Styrka hemma','hemma',[1],['x7','x6','x8']);w('w3','Gym helkropp','gym',[3],['x12','x9','x10','x11']);
+ S.habits.push({id:'h1',name:'Utan godis',per:6})}
+load().then(()=>{mini=!!S.active;render();if(!S.set.init)sheet('Välkommen till Röse','<p>Varje pass blir en sten. Når du veckans mål är röset klart, och dina höjdmeter tar dig från Omberg mot Kebnekaise och vidare.</p><p>Vill du börja med några exempel? Du kan ändra eller ta bort allt.</p><button type="button" class="b p w" data-a="seed" data-k="1">Börja med exempel</button><button type="button" class="b w" data-a="seed" data-k="0">Börja tomt</button>'),$('#dlg [data-a=close]').hidden=true;$('#dlg [data-a=close]')&&!S.set.init&&($('#dlg [data-a=close]').style.display='none')});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
